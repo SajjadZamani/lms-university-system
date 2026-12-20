@@ -10,10 +10,10 @@
 - `tests/`: تست‌های واحد (Unit Tests) برای اعتبارسنجی قوانین کسب‌وکار.
 
 ## فهرست تحویلی‌های ۱۳گانه
-1. سند معرفی و شرح مسئله پروژه (`docs/01-problem-statement.md`)
-2. سند نیازمندی‌های نرم‌افزار - SRS (`docs/02-srs.md`)
+1. سند معرفی و شرح مسئله پروژه (`docs/01-problem-statement-fa.md`)
+2. سند نیازمندی‌های نرم‌افزار - SRS (`docs/02-srs-fa.md`)
 3. نمودار Use Case
-4. مستندات و سناریوهای Use Case (`docs/03-use-case-specifications.md`)
+4. مستندات و سناریوهای Use Case (`docs/03-use-case-specifications-fa.md`)
 5. نمودار Activity
 6. نمودار Sequence
 7. نمودار Collaboration
@@ -31,8 +31,8 @@
 
 ## وضعیت پیشرفت پروژه
 - [x] راه‌اندازی ساختار Git و فایل `.gitignore`
-- [x] تکمیل سند معرفی و شرح مسئله (`01-problem-statement.md`)
-- [ ] تکمیل سند SRS (`02-srs.md`)
+- [x] تکمیل سند معرفی و شرح مسئله (`01-problem-statement-fa.md`)
+- [x] تکمیل سند SRS (`02-srs-fa.md`)
 - [ ] مدل‌سازی کامل در Rational Rose (`LMS_Project.mdl`)
 - [ ] تولید و تکمیل کدهای C++17 و اسکریپت‌های MySQL
 
