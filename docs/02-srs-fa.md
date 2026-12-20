@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # سند نیازمندی‌های نرم‌افزار (SRS)
 **پروژه:** پلتفرم سیستم مدیریت یادگیری دانشگاهی (University LMS)  
 **نسخه سند:** 1.0  
@@ -230,3 +232,6 @@
 | `FR-45..FR-52` | `TakeAttendance` | `Attendance`, `Enrollment` | `attendance` | تست گزارش حضور |
 | `FR-53..FR-65` | `SubmitExam`, `GradeExam` | `Exam`, `Question`, `MCQQuestion`, `EssayQuestion` | `exams`, `enrollments` | تست تصحیح `<= 0.3s` |
 | `FR-66..FR-75` | `SubmitAppeal`, `ResolveAppeal` | `GradeAppeal`, `Enrollment` | `grade_appeals` | تست تراکنش اعتراض |
+
+
+</div>
