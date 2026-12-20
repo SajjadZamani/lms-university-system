@@ -32,7 +32,7 @@ This repository contains object-oriented analysis and design artifacts (aligned 
 ## Progress
 - [x] Initialize Git repository structure and `.gitignore`
 - [x] Draft problem statement (`01-problem-statement.md`)
-- [ ] Complete SRS (`02-srs.md`)
+- [x] Complete SRS (`02-srs.md`)
 - [ ] Build full UML model in Rational Rose (`LMS_Project.mdl`)
 - [ ] Generate and refine C++17 classes and MySQL DDL scripts
 
