@@ -169,3 +169,75 @@ This document defines the functional and non-functional requirements for the Uni
 - **NFR-53:** Provide traceability from every FR to at least one test or diagram.
 - **NFR-54:** Allow graceful shutdown draining in-flight DB operations.
 - **NFR-55:** Review all appeal/grade overrides via peer or admin audit trail.
+
+---
+
+## 4. Document Control & Glossary
+
+### 4.1 Revision History
+| Version | Date | Author / Role | Description of Changes |
+| :--- | :--- | :--- | :--- |
+| 0.1 | 2026-12-18 | Software Engineering Team | Initial problem statement and scope definition |
+| 0.5 | 2026-12-19 | Systems Analyst | Drafted FR-01..FR-75 and NFR-01..NFR-55 baseline |
+| 1.0 | 2026-12-20 | Lead Architect | Added Glossary, Business Rules, Data Dictionary, and RTM |
+
+### 4.2 Glossary & Acronyms
+| Term / Acronym | Definition |
+| :--- | :--- |
+| **LMS** | Learning Management System — unified platform for courses, enrollment, exams, and grades. |
+| **SRS** | Software Requirements Specification aligned with IEEE Std 830. |
+| **FR / NFR** | Functional Requirement / Non-Functional Requirement. |
+| **RBAC** | Role-Based Access Control (`Student`, `Professor`, `Admin`). |
+| **ACID** | Atomicity, Consistency, Isolation, Durability database transaction properties. |
+| **Delay-C-Max** | Maximum allowable client-side UI response latency (`<= 0.1s`). |
+| **Delay-S-Max** | Maximum allowable server-side processing latency (`<= 0.3s`). |
+| **RTM** | Requirements Traceability Matrix linking FRs to Use Cases, Classes, and DB Tables. |
+
+---
+
+## 5. High-Level Architecture (Logical Layers)
+The system follows a four-layer architecture matching the Rational Rose `Logical View` packages:
+
+| Layer / Package | Responsibility | Key Technology |
+| :--- | :--- | :--- |
+| **Presentation** | Client UI interactions (`Delay-C-Max <= 0.1s`) and input formatting | Desktop / Web Client |
+| **Application** | Use-case orchestration, RBAC checks, transaction boundaries | C++17 Services |
+| **Domain** | Core entities and business rules (`User`, `Course`, `Enrollment`, `Exam`) | C++17 OO Classes |
+| **Infrastructure** | Repositories, connection pooling, parameterized SQL queries | MySQL 8.x (`utf8mb4`) |
+
+---
+
+## 6. Core Business Rules (Academic Policy)
+| Rule ID | Domain | Policy Statement |
+| :--- | :--- | :--- |
+| **BR-01** | Enrollment Limits | Regular students may enroll in 12–20 credits per semester; probationary students (`GPA < 12/20`) are capped at 14 credits. |
+| **BR-02** | Prerequisites | A student cannot enroll in a course unless all prerequisite courses have a passing status. |
+| **BR-03** | Seat Reservation | Course seat capacity is decremented atomically only when `Enrollment` transitions to `Enrolled`. |
+| **BR-04** | Final Grade Formula | `Final Score = (0.30 * Midterm) + (0.50 * Final Exam) + (0.20 * Attendance/Assignments)`, scaled 0–20. |
+| **BR-05** | Grade Appeals | A student may submit at most one open `GradeAppeal` per course within the published appeal window. |
+| **BR-06** | Absence Threshold | Exceeding 3 unexcused absences flags the student for academic warning review. |
+
+---
+
+## 7. Data Dictionary (MySQL 8.x Summary)
+| Table Name | Primary Key | Key Columns & Foreign Keys | Constraints / Indexes |
+| :--- | :--- | :--- | :--- |
+| `users` | `id` (INT) | `full_name`, `email`, `role ENUM('Student','Professor','Admin')` | `UNIQUE(email)` |
+| `courses` | `id` (INT) | `code`, `title`, `credits`, `capacity`, `enrolled_count`, `professor_id -> users(id)` | `UNIQUE(code)`, `IDX(professor_id)` |
+| `enrollments` | `id` (INT) | `student_id -> users(id)`, `course_id -> courses(id)`, `status`, `final_score` | `UNIQUE(student_id, course_id)`, `IDX(status)` |
+| `attendance` | `id` (INT) | `enrollment_id -> enrollments(id)`, `session_date`, `status` | `UNIQUE(enrollment_id, session_date)` |
+| `exams` | `id` (INT) | `course_id -> courses(id)`, `duration_min` | `IDX(course_id)` |
+| `grade_appeals` | `id` (INT) | `enrollment_id -> enrollments(id)`, `reason`, `status` | `IDX(status)` |
+
+---
+
+## 8. Requirements Traceability Matrix (RTM)
+| FR Range | Use Case(s) | UML Class(es) | MySQL Table(s) | Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| `FR-01..FR-10` | `Login` | `User`, `AuthService` | `users` | Unit + Auth Test |
+| `FR-11..FR-20` | `Admin Management` | `User`, `Student`, `Professor` | `users` | Admin CRUD Test |
+| `FR-21..FR-32` | `DefineCourse` | `Course`, `Professor` | `courses` | Course Validation Test |
+| `FR-33..FR-44` | `EnrollCourse`, `ValidateEnrollmentRules` | `Enrollment`, `Course` | `enrollments`, `courses` | Concurrency/ACID Test |
+| `FR-45..FR-52` | `TakeAttendance` | `Attendance`, `Enrollment` | `attendance` | Attendance Report Test |
+| `FR-53..FR-65` | `SubmitExam`, `GradeExam` | `Exam`, `Question`, `MCQQuestion`, `EssayQuestion` | `exams`, `enrollments` | Auto-Grade `<= 0.3s` Test |
+| `FR-66..FR-75` | `SubmitAppeal`, `ResolveAppeal` | `GradeAppeal`, `Enrollment` | `grade_appeals` | Appeal Transaction Test |
