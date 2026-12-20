@@ -1,0 +1,20 @@
+# Rational Rose backup & temp files
+*.~mdl
+*.bak
+*.log
+*.ptl
+
+# C++ Build artifacts
+build/
+bin/
+obj/
+*.o
+*.exe
+*.out
+*.dll
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
