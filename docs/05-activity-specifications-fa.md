@@ -4,7 +4,7 @@
 **پروژه:** پلتفرم سیستم مدیریت یادگیری دانشگاهی (University LMS)  
 **تحویلی:** مورد ۵ از لیست ۱۳گانه — نمودارهای Activity  
 **مدل مرجع:** `models/LMS_Project.mdl`  
-**خروجی‌های تصویری:** `docs/diagrams-export/05a-activity-enroll-course.png` و `docs/diagrams-export/05b-activity-exam-appeal.png`
+**خروجی‌های تصویری:** `docs/diagrams-export/05-activity-exam-appeal.jpg`
 
 ---
 
