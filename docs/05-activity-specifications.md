@@ -2,7 +2,7 @@
 **Project:** University Learning Management System (LMS)  
 **Deliverable:** Item 5 — Activity Diagrams  
 **Reference Model:** `models/LMS_Project.mdl`  
-**Exports:** `docs/diagrams-export/05-activity-diagram.png`
+**Exports:** `docs/diagrams-export/05-activity-diagram.jpg`
 
 ---
 
